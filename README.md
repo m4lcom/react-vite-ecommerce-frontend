@@ -1,189 +1,85 @@
-# 🛍️ Ecommerce Perfumes - Frontend
+# 🛍️ React E-commerce - Frontend Application
 
 ![React](https://img.shields.io/badge/React-19-blue)
 ![Vite](https://img.shields.io/badge/Vite-Build-purple)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-blueviolet)
-![Netlify](https://img.shields.io/badge/Deploy-Netlify-success)
-![API](https://img.shields.io/badge/API-Render-orange)
 
-Frontend de un ecommerce de perfumes desarrollado con **React + Vite**, consumiendo una API REST propia desplegada en Render.
-
-Este proyecto forma parte de una solución fullstack que simula un ecommerce real con autenticación, gestión de productos y órdenes.
+Frontend Single Page Application (SPA) for a full-stack e-commerce platform. Built with **React and Vite**, this application consumes a custom REST API to manage products, user authentication, and shopping cart logic.
 
 ---
 
-## 🌐 Live Demo
+## 🔗 Architecture & Backend Integration
 
-🔗 **Frontend:** https://eccomerce-perfumes.netlify.app/  
-🔗 **API:** https://ecommerceperfumesapi.onrender.com  
+This frontend is designed to work seamlessly with its dedicated Node.js/Express REST API. 
 
-⚠️ Nota: Si la API está en estado "sleep" (Render free tier), puede tardar unos segundos en responder la primera vez.
----
+👉 **Backend API Repository:** [https://github.com/m4lcom/node-express-ecommerce-api](https://github.com/m4lcom/node-express-ecommerce-api)
 
-## 🚀 Tecnologías utilizadas
-
-* React 19
-* Vite
-* React Router
-* Bootstrap / React-Bootstrap
-* Fetch API
-* JWT (autenticación)
-* Netlify (deploy)
+*Note: If testing against a free-tier cloud deployment, the initial API request may take a few seconds to wake up the server.*
 
 ---
 
-## 🏗️ Arquitectura
+## 🚀 Tech Stack
 
-- Frontend SPA desarrollado en React
-- API REST propia desplegada en Render
-- Autenticación JWT
-- Comunicación vía Fetch API
-- Protección de rutas basada en roles
-
----
-
-## ⚙️ Características técnicas
-
-- Manejo global de estado con Context API
-- Persistencia de sesión con JWT
-- Validación de token y expiración
-- Manejo centralizado de errores HTTP
-- Protección de rutas privadas
-- Manejo de roles (admin / user)
-- Configuración de variables de entorno por ambiente
-- Deploy automatizado con Netlify
+* **Core:** React 19, Vite
+* **Routing:** React Router DOM
+* **Styling & UI:** Bootstrap / React-Bootstrap
+* **State Management:** Context API
+* **Data Fetching:** Native Fetch API
+* **Security:** JWT (JSON Web Tokens) stored locally
 
 ---
 
-## 🧪 Cómo probar la aplicación
+## ⚙️ Key Technical Features
 
-1. Registrarse como nuevo usuario
-2. Iniciar sesión
-3. Agregar productos al carrito
-4. En carrito finalizar compra o seguir agregando
-5. En panel de usuario podemos ver las ordenes que hicimos
-
-## 🔗 Backend
-
-Este frontend consume una API propia:
-
-👉 https://ecommerceperfumesapi.onrender.com
-
-Repositorio del backend:
-
-👉 https://github.com/Eze-Nat/ecommercePerfumesAPI
+- **Global State Management:** Shopping cart and user session states handled efficiently via Context API without prop-drilling.
+- **Role-Based Access Control (RBAC):** Private routing implemented to separate standard user views from the Admin dashboard.
+- **Authentication Flow:** Secure login/register processes with token expiration handling and HTTP error interception.
+- **Environment Configuration:** Support for multiple environments (Development/Production) using `.env` variables.
 
 ---
 
-## 📦 Instalación y ejecución
+## 🧪 Testing the Application
 
-### 1️⃣ Clonar el repositorio
+1. Register a new user account.
+2. Log in with the newly created credentials.
+3. Browse the catalog and add products to the cart.
+4. Proceed to checkout or continue shopping.
+5. Access the user dashboard to view order history.
+*(Admin users can access a dedicated panel for Product CRUD operations and stock control).*
 
+---
+
+## 📦 Local Installation & Setup
+
+### 1. Clone the repository
 ```bash
-git clone https://github.com/Eze-Nat/eccomercePerfumes.git
-cd eccomercePerfumes
+git clone https://github.com/m4lcom/react-vite-ecommerce-frontend.git
+cd react-vite-ecommerce-frontend
 ```
 
-### 2️⃣ Instalar dependencias
-
+### 2. Install dependencies
 ```bash
 npm install
 ```
 
-### 3️⃣ Variables de entorno
-
-Crear archivo `.env`:
+### 3. Environment Variables
+Create a `.env` file in the root directory pointing to your local or deployed backend:
 
 ```env
 VITE_BASE_SERVER_URL=http://localhost:3000
+# VITE_BASE_SERVER_URL=https://your-production-api-url.com
 ```
 
-Para producción (ya configurado en Netlify):
-
-```env
-VITE_BASE_SERVER_URL=https://ecommerceperfumesapi.onrender.com
-```
-
----
-
-### 4️⃣ Ejecutar proyecto
-
+### 4. Run Development Server
 ```bash
 npm run dev
 ```
 
 ---
 
-### 5️⃣ Build de producción
+## 👥 Development Context
 
-```bash
-npm run build
-npm run preview
-```
-
----
-
-## 🔐 Autenticación
-
-El sistema utiliza JWT.
-
-* Login genera token
-* Se guarda en `localStorage`
-* Se envía automáticamente en requests protegidos
-
----
-
-## 🧴 Funcionalidades
-
-* Listado de productos
-* Búsqueda de perfumes
-* Carrito de compras
-* Login / Registro
-* Panel de administración
-* CRUD de productos (admin)
-* Control de stock
-* Protección de rutas por rol
-
----
-
-
-## ⚠️ Notas importantes
-
-* El frontend depende del backend activo
-* Si el backend está "sleep" en Render, puede tardar en responder
-* Las imágenes se sirven desde el backend
-
----
-
-## 👥 Trabajo colaborativo
-
-Proyecto desarrollado en equipo como práctica de:
-
-* Consumo de APIs REST
-* Manejo de estado global
-* Autenticación con JWT
-* Arquitectura frontend escalable
-* Integración frontend-backend
-
----
-
-## 📌 Estado del proyecto
-
-✔️ Integración completa con backend
-✔️ Deploy en Netlify
-✔️ Autenticación funcional
-✔️ Panel admin
-✔️ Manejo de errores
-✔️ Formateo de datos
-
----
-
-
-
-## 📄 Licencia
-
-Proyecto con fines educativos.
-
----
-
-💡 Proyecto fullstack desarrollado como práctica profesional real.
+This application was developed collaboratively as part of a comprehensive full-stack solution to demonstrate:
+* RESTful API consumption and integration.
+* Scalable frontend architecture and directory structure.
+* End-to-end **JWT authentication** flows.
