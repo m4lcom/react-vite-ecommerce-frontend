@@ -91,7 +91,7 @@ const PerfumeCard = ({ initialPerfume = {}, isAdmin = false }) => {
         }}
       >
         <Loader
-          src={perfume.imagen?.startsWith("http") ? perfume.imagen : `http://localhost:3000${perfume.imagen}`}
+          src={getImageUrl(perfume.imagen)}
           alt={perfume.titulo}
           style={{
             maxWidth: '100%',

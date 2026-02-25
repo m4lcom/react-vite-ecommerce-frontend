@@ -6,9 +6,10 @@ export const customFetch = async (
   onError = () => {},
   skipAuth = false
 ) => {
-  
   try {
-    const baseUrl = import.meta.env.VITE_BASE_SERVER_URL || "http://localhost:3000";
+    const baseUrl =
+      import.meta.env.VITE_BASE_SERVER_URL || "http://localhost:3000";
+
     const fullUrl = `${baseUrl}/api${url.startsWith("/") ? "" : "/"}${url}`;
 
     const token = localStorage.getItem("token");
@@ -17,7 +18,6 @@ export const customFetch = async (
       "Content-Type": "application/json",
       ...(token && !skipAuth && { Authorization: `Bearer ${token}` }),
     };
-
 
     const response = await fetch(fullUrl, {
       method: fetch_method,
@@ -28,11 +28,24 @@ export const customFetch = async (
           : undefined,
     });
 
-
-
 if (!response.ok) {
-  const errorData = await response.json(); 
-  throw new Error(errorData.error || errorData.message || `Error ${response.status}`);
+  if (response.status === 401) {
+    onError(new Error("Credenciales incorrectas."));
+    return null;
+  }
+
+  if (response.status === 403) {
+    onError(new Error("No tienes permisos para esta acción."));
+    return null;
+  }
+
+  if (response.status >= 500) {
+    onError(new Error("Error del servidor. Intenta más tarde."));
+    return null;
+  }
+
+  onError(new Error("Error en la solicitud."));
+  return null;
 }
 
     const data = await response.json();
@@ -42,6 +55,6 @@ if (!response.ok) {
   } catch (error) {
     console.error("Error en customFetch:", error.message);
     onError(error);
-    throw error;
+    return null; // ❗️ NO throw
   }
 };
